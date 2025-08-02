@@ -1,0 +1,287 @@
+body{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.main_page{
+    display: flex;
+    flex-direction: row;
+    flex: auto;  
+}
+
+article {
+    flex: 2;
+}
+aside { 
+    flex: 1;
+    background-color: #f5f5f5; 
+}
+
+article, aside {
+  height: 55vh; /* Use viewport height for responsiveness */
+  max-height: 100vh; /* Ensure it doesn’t exceed the screen */
+  overflow-y: auto; /* Enables vertical scrolling */
+  overflow-x: hidden; /* Prevents horizontal scrolling */
+  border: 1px solid #ccc; /* Optional for visualization */
+  padding: 10px 10px;
+}
+
+/* Ensure the body and container do not restrict scrolling */
+html, body {
+  height: 100%;
+  overflow: hidden; /* Prevent double scrollbars */
+}
+
+
+div.section_header {
+  margin: 5;
+  /* Removes margin around h2 for better control */
+  font-size: 30;
+  font-style: italic;
+}
+
+.floating_element {
+  position: relative;
+  float: left;
+}
+div.page_header {
+  height: 50px;
+  width: 100%;
+  background-color: white;
+}
+
+div.page_header span {
+  margin: 20px 20px 0px 20px;
+  font-size: 100%;
+  font-weight: lighter;
+}
+
+
+nav a {
+      color: black;
+      float: left;
+      font-size: 15px;
+      font-weight:lighter;
+      margin: 5px 0px 0px 5px;
+      padding: 2px 2px;
+}
+
+    /* Invert colors on mouse hover */
+    nav a:hover {
+      color: rgb(6, 118, 166);
+    }
+
+    /* Invert colors on tab key focus*/
+    nav a:focus {
+      color: rgb(7, 133, 164);
+      outline: none
+    }
+
+    /* Highlight the current link - change link to text*/
+    .active_nav {
+      background-color: white;
+      color: rgb(146, 60, 3);
+    }
+
+    /*contact.css*/
+    form{
+        /*background-color: rgb(246, 241, 232);*/
+        background-color: rgb(247, 245, 242);
+        border-radius: 5px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin: 15px auto;
+        padding:25px;
+        width:50%;
+    }
+    
+    input{
+        border: 1px solid rgb(50, 49, 49) ;
+        border-radius:4px;
+        display:inline-block;
+        margin:5px 0;
+        padding: 8px 10px;
+        width:90%;
+    }
+    
+    textarea {
+        border-radius: 4px;
+        height: 30px;
+        width:90%;
+        padding: 8px 10px;
+       
+    }
+    
+    button{
+        background-color: #2a6392;
+        border:none;
+        border-radius: 4px;
+        color:white;
+        cursor: pointer;
+        margin: 5px 0;
+        padding: 8px 10px;
+        width:90%;
+        
+    }
+    input, textarea {
+        max-width: 90%;
+    }
+    
+    button:focus,
+    button:hover {
+        filter: brightness(125%);
+    }
+     
+    a {
+      color: #044e99;
+      text-decoration:none; 
+    }
+
+    a:hover {
+      text-decoration:underline;
+  }
+
+  p {
+    margin-bottom: 20px;
+    line-height: 1.6; 
+    margin-top: 10px;
+  }
+  h1 {
+    font-size: 36px;
+    line-height: 1.6; 
+    margin: 40px 0 20px;
+  }
+  h2 {
+    font-size: 30px;
+    line-height: 1.6; 
+    margin: 30px 0 15px;
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.6; 
+    margin: 25px 0 10px;
+  }
+
+ /* Container for tweets and timeline using Flexbox */
+.tweet-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows the items to wrap to the next line if needed */
+    gap: 15px; /* Adds space between the tweets and timeline */
+    justify-content: center; /* Centers the content horizontally */
+}
+
+/* Each tweet and timeline element */
+.twitter-tweet, .twitter-timeline {
+    flex: 1 1 100%; /* Takes 50% of the container width, minus the gap */
+}
+
+/* Media query for small screens (max-width: 768px) */
+@media (max-width: 768px) {
+    .twitter-tweet, .twitter-timeline {
+        flex: 1 1 100%; /* Takes 100% width on small screens */
+    }
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  background-color:white; 
+  padding: 20px;
+}
+
+/* Image and text sections */
+#container1 img, .image-container img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+
+#container2{
+  text-align: left;
+}
+
+
+#container2 h3{
+ margin-top: 8px;
+}
+
+/* Responsive Design */
+@media only screen and (min-width: 768px) {
+  .main_page {
+      flex-direction: row; /*Layout shifts to horizontal */
+      align-items: flex-start;
+  }
+
+  .content-container {
+      flex-direction: row; /* Places image and text side by side */
+      align-items: center;
+      justify-content: space-between;
+  }
+
+  #container1{
+      flex: 1;
+      max-width: 50%;
+  }
+  #container2{
+    flex: 1;
+    max-width: 100%;
+}
+
+  .image-container {
+      justify-content: flex-start;
+  }
+}
+
+
+
+/*header image facebook and  twitter */
+.right img {
+  width: 25px; /* Adjust as needed */
+  height: auto; /* Maintains aspect ratio */
+}
+
+/*expand and collapse sidebar*/
+
+.sidebar { 
+  width: 0;
+  right: 0;
+  position: fixed;
+  overflow-x: hidden; 
+  padding: 0px 0px;
+  padding-top: 20px;
+  
+}
+
+.sidebar a {
+  color: #090909;
+  display: block;
+  transition: 0.3s;
+  
+}
+
+.sidebar a:hover {
+  color: #0d0d0d;
+}
+
+.sidebar .closebtn {
+  font-size:20px;
+  padding-bottom: 10%;
+  white-space: normal;
+}
+
+.openbtn {
+  white-space: normal;
+  font-size: 10px;
+  cursor: pointer;
+  width:10%;
+  float:right;
+}
+
+.openbtn:hover {
+  background-color: #444;
+}
+
+#collps {
+  transition: margin-right .10s;
+}
+
